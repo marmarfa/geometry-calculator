@@ -1,0 +1,27 @@
+def sum_by_category(items):
+    """
+    items: список кортежей (категория, сумма)
+    Возвращает словарь: категория -> общая сумма
+    """
+    result = {}
+    for category, amount in items:
+        if category in result:
+            result[category] += amount
+        else:
+            result[category] = amount
+    return result
+
+
+# Проверка на примере
+data = [
+    ("еда", 100),
+    ("транспорт", 50),
+    ("еда", 200),
+    ("развлечения", 300),
+    ("транспорт", 75),
+    ("еда", 50),
+]
+
+result = sum_by_category(data)
+print(result)
+# {'еда': 350, 'транспорт': 125, 'развлечения': 300}
